@@ -5,6 +5,18 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![MSRV](https://img.shields.io/badge/rust-1.95%2B-orange.svg)](rust-toolchain.toml)
 
+> **Status: Archived (Reference Architecture) — 2026-12-24**
+>
+> This repository is archived and no longer actively maintained. Existing releases (`v1.3.0`) and crates on crates.io remain available as-is as a Rust engineering reference (SQL-first ingestion via DataFusion, embedded Vue console via `rust-embed`, MCP write-gated GitOps control plane, and `russh` deployment state machine).
+>
+> ### Why it is archived
+> The problem `tailrace` set out to solve is now well-served by both upstream databases and established single-binary agents:
+> - **Apache Doris 4.2.0** (Dec 2026) ships native `CREATE JOB ... ON STREAMING` CDC for MySQL, PostgreSQL, and OceanBase (with `schema_change_behavior=evolve` and auto table creation), plus exactly-once SQL-mapping CDC via the `cdc_stream(...)` TVF, S3 streaming ingestion, and ZSTD Stream Load.
+> - **StarRocks 4.2.0** (Nov 2026) ships native Debezium JSON ingestion (`-H "envelope: debezium"`) and Apache Arrow support in Stream Load, alongside Merge Commit.
+> - **Vector** and **Redpanda Connect** now provide production-grade, single-binary Doris Stream Load sinks backed by large ecosystems.
+>
+> For new production workloads, prefer native Doris/StarRocks ingestion first, or Vector / Redpanda Connect for lightweight edge forwarding. If you still want to inspect the codebase, the strongest reusable patterns are documented in `docs/design/architecture.zh.md` and `docs/BENCHMARKS.md`.
+
 A single-binary data ingestion engine with a built-in web console. SQL-first, no
 JVM, no containers — move data from Kafka, files and databases into Doris /
 StarRocks from the edge, and run the Day-2 loop around that write path (table

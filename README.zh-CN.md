@@ -5,6 +5,18 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![MSRV](https://img.shields.io/badge/rust-1.95%2B-orange.svg)](rust-toolchain.toml)
 
+> **状态：已归档（参考架构 / 停止主动维护）— 2026-12-24**
+>
+> 本仓库已归档，不再进行功能迭代。历史发行版（`v1.3.0`）与 crates.io 上的包保持原样，可作为 Rust 工程参考实现（DataFusion SQL-first 接入、`rust-embed` 内嵌 Vue 控制台、MCP 双门禁写链、纯 Rust `russh` 部署状态机）。
+>
+> ### 归档原因
+> `tailrace` 试图解决的轻量入库问题，目前已被上游数据库与头部单二进制工具直接覆盖：
+> - **Apache Doris 4.2.0**（2026-12）已原生提供 MySQL / PostgreSQL / OceanBase CDC（含 `schema_change_behavior=evolve` 与自动建表），并通过 `cdc_stream(...)` TVF 的 SQL 映射模式支持 exactly-once 语义；另提供 S3 流式摄入与 ZSTD Stream Load。
+> - **StarRocks 4.2.0**（2026-11）已原生支持 Stream Load `envelope: debezium` 与 Apache Arrow 格式，并支持 Merge Commit。
+> - **Vector** 与 **Redpanda Connect** 均已提供单二进制、无 JVM 的 Doris Stream Load sink，并具备成熟的社区与组件生态。
+>
+> 新建生产链路建议优先选用 Doris / StarRocks 官方原生能力，或 Vector / Redpanda Connect。本仓库保留作为架构参考与实踩坑记录（见 `docs/design/architecture.zh.md` 与 `docs/BENCHMARKS.md`）。
+
 单二进制、自带 Web 控制台的轻量数据接入引擎。SQL-first、无 JVM、无容器——在边缘
 把 Kafka、文件与数据库的数据接入 Doris / StarRocks，并用同样两个二进制把这条写路径
 的 Day-2 运维闭环（建表 DDL、确定性回填、部分列更新、Prometheus 指标、MCP 服务）
